@@ -274,7 +274,7 @@ targets::tar_read(x, branches = 1)
 }
 }
 \seealso{
-Other Dynamic branching over files: 
-\code{\link{tar_files}()}
+Other Dynamic branching over files:
+\code{\link[=tar_files]{tar_files()}}
 }
 \concept{Dynamic branching over files}

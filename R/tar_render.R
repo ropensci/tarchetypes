@@ -20,6 +20,8 @@
 #'     1. Finds all the `tar_load()`/`tar_read()` dependencies in the report
 #'       and inserts them into the target's command.
 #'       This enforces the proper dependency relationships.
+#'       (See the "Literate programming dependencies" section
+#'       for the forms of target names that can be detected.)
 #'       (Do not use `tar_load_raw()` or `tar_read_raw()` for this.)
 #'     2. Sets `format = "file"` (see `tar_target()`) so `targets`
 #'       watches the files at the returned paths and reruns the report
@@ -31,14 +33,46 @@
 #'       instead of the working directory of the report.
 #'     5. Sets convenient default options such as `deployment = "main"`
 #'       in the target and `quiet = TRUE` in `rmarkdown::render()`.
+#' @section Literate programming dependencies:
+#'   Upstream target dependencies of a report are detected by
+#'   static code analysis of the active code chunks
+#'   before the pipeline runs.
+#'   The analysis looks for calls to `tar_load()` and `tar_read()`
+#'   (with or without the `targets::` prefix) and reads
+#'   the `names` argument of `tar_load()` and the `name` argument
+#'   of `tar_read()`. Because target names must be known in advance,
+#'   only the following forms are detected:
+#'
+#'   * Symbols, e.g. `tar_read(x)` (recommended for `tar_read()`).
+#'   * Character strings, e.g. `tar_read("x")` (superseded syntax).
+#'   * Combinations of the above with `c()`, e.g.
+#'     `tar_load(c(x, "y"))`. Empty arguments from trailing commas,
+#'     as in `tar_load(c(x, y, ))`, are ignored (superseded syntax
+#'     and not recommended).
+#'   * Literal character strings inside `tidyselect::all_of()` and
+#'     `tidyselect::any_of()`, e.g.
+#'     `tar_load(all_of(c("x", "y")))`. This is the form recommended
+#'     by the documentation of `targets::tar_load()`.
+#'     (Inside `all_of()` and `any_of()`, a symbol like `all_of(x)`
+#'     refers to the value of a variable `x`, not a target named `x`,
+#'     so it is not detected and a warning is thrown.)
+#'
+#'   Other `tidyselect` selectors such as `starts_with()`, `ends_with()`,
+#'   `contains()`, `matches()`, `num_range()`, `last_col()`,
+#'   and `everything()` cannot be resolved in advance,
+#'   so they throw a warning and contribute no dependencies.
+#'   `tar_load_raw()` and `tar_read_raw()` are not detected at all.
+#'   To check which dependencies are detected in a report,
+#'   use [tar_knitr_deps()].
 #' @section Literate programming limitations:
 #'   Literate programming files are messy and variable,
 #'   so functions like [tar_render()] have limitations:
 #'     * Child documents are not tracked for changes.
 #'     * Upstream target dependencies are not detected if `tar_read()`
 #'       and/or `tar_load()` are called from a user-defined function.
-#'       In addition, single target names must be mentioned and they must
-#'       be symbols. `tar_load("x")` and `tar_load(contains("x"))` may not
+#'       In addition, only the forms of target names described
+#'       in the "Literate programming dependencies" section are detected.
+#'       For example, `tar_load(contains("x"))` does not
 #'       detect target `x`.
 #'     * Special/optional input/output files may not be detected in all cases.
 #'     * [tar_render()] and friends are for local files only. They do not

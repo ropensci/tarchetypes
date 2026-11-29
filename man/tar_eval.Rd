@@ -86,7 +86,7 @@ list(
 )
 }
 \seealso{
-Other Metaprogramming utilities: 
-\code{\link{tar_sub}()}
+Other Metaprogramming utilities:
+\code{\link[=tar_sub]{tar_sub()}}
 }
 \concept{Metaprogramming utilities}

@@ -345,7 +345,7 @@ targets::tar_make()
 }
 }
 \seealso{
-Other static branching: 
-\code{\link{tar_map}()}
+Other static branching:
+\code{\link[=tar_map]{tar_map()}}
 }
 \concept{static branching}

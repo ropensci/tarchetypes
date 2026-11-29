@@ -28,7 +28,7 @@ f <- function() {
 }
 ```
 
-However, the dependencies are always detected using static code analysis, which means `tidyselect` syntax like `tar_load(starts_with("data"))` will not work. `targets` requires you to write the literal symbol name of every target you want the report to depend on.
+However, the dependencies are always detected using static code analysis, which means `tidyselect` selectors like `tar_load(starts_with("data"))` cannot be resolved in advance and will not work. Write the literal symbol or character string of every target you want the report to depend on, optionally inside `all_of()` or `any_of()`.
 
 ```{r}
 tar_load(names = c("string1", "string2"))
@@ -36,6 +36,10 @@ tar_load(names = c("string1", "string2"))
 
 ```{r}
 tar_read(name = "string3")
+```
+
+```{r}
+tar_load(all_of("string4"))
 ```
 
 ```{r}

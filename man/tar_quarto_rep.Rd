@@ -346,6 +346,8 @@ Then, \code{tar_quarto()} defines a special kind of target. It
 1. Finds all the \code{tar_load()}/\code{tar_read()} dependencies in the report
 and inserts them into the target's command.
 This enforces the proper dependency relationships.
+(See the "Literate programming dependencies" section
+for the forms of target names that can be detected.)
 (Do not use \code{tar_load_raw()} or \code{tar_read_raw()} for this.)
 2. Sets \code{format = "file"} (see \code{tar_target()}) so \code{targets}
 watches the files at the returned paths and reruns the report
@@ -411,6 +413,41 @@ and then invoked in the individual R Markdown reports.
 Likewise with \code{\link[=tar_quarto_rep]{tar_quarto_rep()}} and the \code{execute_params} argument.
 }
 
+\section{Literate programming dependencies}{
+
+Upstream target dependencies of a report are detected by
+static code analysis of the active code chunks
+before the pipeline runs.
+The analysis looks for calls to \code{tar_load()} and \code{tar_read()}
+(with or without the \verb{targets::} prefix) and reads
+the \code{names} argument of \code{tar_load()} and the \code{name} argument
+of \code{tar_read()}. Because target names must be known in advance,
+only the following forms are detected:
+\itemize{
+\item Symbols, e.g. \code{tar_read(x)} (recommended for \code{tar_read()}).
+\item Character strings, e.g. \code{tar_read("x")} (superseded syntax).
+\item Combinations of the above with \code{c()}, e.g.
+\code{tar_load(c(x, "y"))}. Empty arguments from trailing commas,
+as in \code{tar_load(c(x, y, ))}, are ignored (superseded syntax
+and not recommended).
+\item Literal character strings inside \code{tidyselect::all_of()} and
+\code{tidyselect::any_of()}, e.g.
+\code{tar_load(all_of(c("x", "y")))}. This is the form recommended
+by the documentation of \code{targets::tar_load()}.
+(Inside \code{all_of()} and \code{any_of()}, a symbol like \code{all_of(x)}
+refers to the value of a variable \code{x}, not a target named \code{x},
+so it is not detected and a warning is thrown.)
+}
+
+Other \code{tidyselect} selectors such as \code{starts_with()}, \code{ends_with()},
+\code{contains()}, \code{matches()}, \code{num_range()}, \code{last_col()},
+and \code{everything()} cannot be resolved in advance,
+so they throw a warning and contribute no dependencies.
+\code{tar_load_raw()} and \code{tar_read_raw()} are not detected at all.
+To check which dependencies are detected in a report,
+use \code{\link[=tar_knitr_deps]{tar_knitr_deps()}}.
+}
+
 \section{Literate programming limitations}{
 
 Literate programming files are messy and variable,
@@ -418,8 +455,9 @@ so functions like \code{\link[=tar_render]{tar_render()}} have limitations:
 * Child documents are not tracked for changes.
 * Upstream target dependencies are not detected if \code{tar_read()}
 and/or \code{tar_load()} are called from a user-defined function.
-In addition, single target names must be mentioned and they must
-be symbols. \code{tar_load("x")} and \code{tar_load(contains("x"))} may not
+In addition, only the forms of target names described
+in the "Literate programming dependencies" section are detected.
+For example, \code{tar_load(contains("x"))} does not
 detect target \code{x}.
 * Special/optional input/output files may not be detected in all cases.
 * \code{\link[=tar_render]{tar_render()}} and friends are for local files only. They do not
@@ -474,10 +512,10 @@ targets::tar_script({
 }
 }
 \seealso{
-Other Literate programming targets: 
-\code{\link{tar_knit}()},
-\code{\link{tar_quarto}()},
-\code{\link{tar_render}()},
-\code{\link{tar_render_rep}()}
+Other Literate programming targets:
+\code{\link[=tar_knit]{tar_knit()}},
+\code{\link[=tar_quarto]{tar_quarto()}},
+\code{\link[=tar_render]{tar_render()}},
+\code{\link[=tar_render_rep]{tar_render_rep()}}
 }
 \concept{Literate programming targets}

@@ -330,9 +330,9 @@ targets::tar_make()
 }
 }
 \seealso{
-Other targets with custom invalidation rules: 
-\code{\link{tar_change}()},
-\code{\link{tar_download}()},
-\code{\link{tar_force}()}
+Other targets with custom invalidation rules:
+\code{\link[=tar_change]{tar_change()}},
+\code{\link[=tar_download]{tar_download()}},
+\code{\link[=tar_force]{tar_force()}}
 }
 \concept{targets with custom invalidation rules}

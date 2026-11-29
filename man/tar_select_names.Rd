@@ -57,7 +57,7 @@ tar_select_names(targets, starts_with("y"), contains("z"))
 }
 }
 \seealso{
-Other target selection: 
-\code{\link{tar_select_targets}()}
+Other target selection:
+\code{\link[=tar_select_targets]{tar_select_targets()}}
 }
 \concept{target selection}

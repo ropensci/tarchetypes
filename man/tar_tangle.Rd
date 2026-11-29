@@ -24,7 +24,7 @@ programming (see Knuth 1984).
 To "tangle" means to convert a literate programming source document
 into pure code: code that a human may find cryptic
 but a machine can run.
-For example, \code{knitr::knit(tangle = TRUE)} (and \code{\link[knitr:knit]{knitr::purl()}})
+For example, \code{knitr::knit(tangle = TRUE)} (and \code{\link[knitr:purl]{knitr::purl()}})
 accepts an \code{.Rmd} file and returns an R script with all the
 R code chunks pasted together.
 
@@ -87,7 +87,7 @@ The pipeline above is equivalent to:
 
 This pattern is a nice compromise between
 interactivity and automation:
-you can run the whole pipeline with \code{\link[targets:tar_make]{targets::tar_make()}},
+you can run the whole pipeline with \code{\link[targets:tar_make]{tar_make()}},
 or you can explore individual code chunks in the report
 using an IDE like RStudio, Positron, or VSCode.
 However, there is a chance other tools like
@@ -164,7 +164,7 @@ The Computer Journal. 27 (2). British Computer Society: 97-11.
 }
 }
 \seealso{
-Other Domain-specific languages for pipeline construction: 
-\code{\link{tar_assign}()}
+Other Domain-specific languages for pipeline construction:
+\code{\link[=tar_assign]{tar_assign()}}
 }
 \concept{Domain-specific languages for pipeline construction}

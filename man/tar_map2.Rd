@@ -427,14 +427,14 @@ details the structure and composition of target definition objects.
 }
 
 \seealso{
-Other branching: 
-\code{\link{tar_map2_count}()},
-\code{\link{tar_map2_size}()},
-\code{\link{tar_map_rep}()},
-\code{\link{tar_rep}()},
-\code{\link{tar_rep2}()},
-\code{\link{tar_rep_map}()},
-\code{\link{tar_rep_map_raw}()}
+Other branching:
+\code{\link[=tar_map2_count]{tar_map2_count()}},
+\code{\link[=tar_map2_size]{tar_map2_size()}},
+\code{\link[=tar_map_rep]{tar_map_rep()}},
+\code{\link[=tar_rep]{tar_rep()}},
+\code{\link[=tar_rep2]{tar_rep2()}},
+\code{\link[=tar_rep_map]{tar_rep_map()}},
+\code{\link[=tar_rep_map_raw]{tar_rep_map_raw()}}
 }
 \concept{branching}
 \keyword{internal}

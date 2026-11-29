@@ -21,6 +21,8 @@
 #'     1. Finds all the `tar_load()`/`tar_read()` dependencies in the
 #'       R source reports and inserts them into the target's command.
 #'       This enforces the proper dependency relationships.
+#'       (See the "Literate programming dependencies" section
+#'       for the forms of target names that can be detected.)
 #'       (Do not use `tar_load_raw()` or `tar_read_raw()` for this.)
 #'     2. Sets `format = "file"` (see `tar_target()`) so `targets`
 #'       watches the files at the returned paths and reruns the report
@@ -33,6 +35,7 @@
 #'       instead of the working directory of the report.
 #'     5. Sets convenient default options such as `deployment = "main"`
 #'       in the target and `quiet = TRUE` in `quarto::quarto_render()`.
+#' @inheritSection tar_render Literate programming dependencies
 #' @inheritSection tar_render Literate programming limitations
 #' @section Quarto troubleshooting:
 #'   If you encounter difficult errors, please read

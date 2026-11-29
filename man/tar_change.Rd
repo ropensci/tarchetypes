@@ -327,9 +327,9 @@ targets::tar_make()
 }
 }
 \seealso{
-Other targets with custom invalidation rules: 
-\code{\link{tar_download}()},
-\code{\link{tar_force}()},
-\code{\link{tar_skip}()}
+Other targets with custom invalidation rules:
+\code{\link[=tar_download]{tar_download()}},
+\code{\link[=tar_force]{tar_force()}},
+\code{\link[=tar_skip]{tar_skip()}}
 }
 \concept{targets with custom invalidation rules}

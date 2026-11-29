@@ -138,115 +138,133 @@ export(tar_torch)
 export(tar_url)
 export(walk_ast)
 export(walk_call_knitr)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,mutate)
-importFrom(dplyr,select)
-importFrom(fs,dir_create)
-importFrom(fs,file_move)
-importFrom(fs,is_dir)
-importFrom(fs,path_ext)
-importFrom(fs,path_ext_remove)
-importFrom(fs,path_ext_set)
-importFrom(fs,path_rel)
-importFrom(parallel,clusterCall)
-importFrom(parallel,clusterExport)
-importFrom(parallel,clusterMap)
-importFrom(parallel,makePSOCKcluster)
-importFrom(parallel,parLapply)
-importFrom(parallel,stopCluster)
-importFrom(rlang,as_function)
-importFrom(rlang,as_quosure)
-importFrom(rlang,call2)
-importFrom(rlang,check_installed)
-importFrom(rlang,enquo)
-importFrom(rlang,expr)
-importFrom(rlang,inform)
-importFrom(rlang,is_call)
-importFrom(rlang,is_missing)
-importFrom(rlang,quo_squash)
+importFrom(dplyr,
+  bind_rows,
+  mutate,
+  select
+)
+importFrom(fs,
+  dir_create,
+  file_move,
+  is_dir,
+  path_ext,
+  path_ext_remove,
+  path_ext_set,
+  path_rel
+)
+importFrom(parallel,
+  clusterCall,
+  clusterExport,
+  clusterMap,
+  makePSOCKcluster,
+  parLapply,
+  stopCluster
+)
+importFrom(rlang,
+  as_function,
+  as_quosure,
+  call2,
+  check_installed,
+  enquo,
+  expr,
+  inform,
+  is_call,
+  is_missing,
+  quo_squash
+)
 importFrom(secretbase,siphash13)
-importFrom(targets,tar_assert_chr)
-importFrom(targets,tar_assert_dbl)
-importFrom(targets,tar_assert_df)
-importFrom(targets,tar_assert_envir)
-importFrom(targets,tar_assert_equal_lengths)
-importFrom(targets,tar_assert_expr)
-importFrom(targets,tar_assert_file)
-importFrom(targets,tar_assert_flag)
-importFrom(targets,tar_assert_function)
-importFrom(targets,tar_assert_ge)
-importFrom(targets,tar_assert_identical)
-importFrom(targets,tar_assert_in)
-importFrom(targets,tar_assert_inherits)
-importFrom(targets,tar_assert_int)
-importFrom(targets,tar_assert_internet)
-importFrom(targets,tar_assert_lang)
-importFrom(targets,tar_assert_le)
-importFrom(targets,tar_assert_lgl)
-importFrom(targets,tar_assert_list)
-importFrom(targets,tar_assert_match)
-importFrom(targets,tar_assert_name)
-importFrom(targets,tar_assert_names)
-importFrom(targets,tar_assert_nonempty)
-importFrom(targets,tar_assert_nonmissing)
-importFrom(targets,tar_assert_not_dir)
-importFrom(targets,tar_assert_not_dirs)
-importFrom(targets,tar_assert_not_expr)
-importFrom(targets,tar_assert_not_in)
-importFrom(targets,tar_assert_nzchar)
-importFrom(targets,tar_assert_package)
-importFrom(targets,tar_assert_path)
-importFrom(targets,tar_assert_positive)
-importFrom(targets,tar_assert_scalar)
-importFrom(targets,tar_assert_target)
-importFrom(targets,tar_assert_target_list)
-importFrom(targets,tar_assert_true)
-importFrom(targets,tar_assert_unique)
-importFrom(targets,tar_assert_unique_targets)
-importFrom(targets,tar_cue)
-importFrom(targets,tar_definition)
-importFrom(targets,tar_deparse_language)
-importFrom(targets,tar_deparse_safe)
-importFrom(targets,tar_dir)
-importFrom(targets,tar_envir)
-importFrom(targets,tar_exist_meta)
-importFrom(targets,tar_format)
-importFrom(targets,tar_group)
-importFrom(targets,tar_load)
-importFrom(targets,tar_meta)
-importFrom(targets,tar_name)
-importFrom(targets,tar_option_get)
-importFrom(targets,tar_option_set)
-importFrom(targets,tar_path_target)
-importFrom(targets,tar_read)
-importFrom(targets,tar_runtime_object)
-importFrom(targets,tar_script)
-importFrom(targets,tar_seed_create)
-importFrom(targets,tar_seed_set)
-importFrom(targets,tar_target)
-importFrom(targets,tar_target_raw)
-importFrom(targets,tar_test)
-importFrom(targets,tar_throw_validate)
-importFrom(targets,tar_tidy_eval)
-importFrom(targets,tar_warn_deprecate)
-importFrom(targets,tar_warn_validate)
+importFrom(targets,
+  tar_assert_chr,
+  tar_assert_dbl,
+  tar_assert_df,
+  tar_assert_envir,
+  tar_assert_equal_lengths,
+  tar_assert_expr,
+  tar_assert_file,
+  tar_assert_flag,
+  tar_assert_function,
+  tar_assert_ge,
+  tar_assert_identical,
+  tar_assert_in,
+  tar_assert_inherits,
+  tar_assert_int,
+  tar_assert_internet,
+  tar_assert_lang,
+  tar_assert_le,
+  tar_assert_lgl,
+  tar_assert_list,
+  tar_assert_match,
+  tar_assert_name,
+  tar_assert_names,
+  tar_assert_nonempty,
+  tar_assert_nonmissing,
+  tar_assert_not_dir,
+  tar_assert_not_dirs,
+  tar_assert_not_expr,
+  tar_assert_not_in,
+  tar_assert_nzchar,
+  tar_assert_package,
+  tar_assert_path,
+  tar_assert_positive,
+  tar_assert_scalar,
+  tar_assert_target,
+  tar_assert_target_list,
+  tar_assert_true,
+  tar_assert_unique,
+  tar_assert_unique_targets,
+  tar_cue,
+  tar_definition,
+  tar_deparse_language,
+  tar_deparse_safe,
+  tar_dir,
+  tar_envir,
+  tar_exist_meta,
+  tar_format,
+  tar_group,
+  tar_load,
+  tar_meta,
+  tar_name,
+  tar_option_get,
+  tar_option_set,
+  tar_path_target,
+  tar_read,
+  tar_runtime_object,
+  tar_script,
+  tar_seed_create,
+  tar_seed_set,
+  tar_target,
+  tar_target_raw,
+  tar_test,
+  tar_throw_validate,
+  tar_tidy_eval,
+  tar_warn_deprecate,
+  tar_warn_validate
+)
 importFrom(tibble,as_tibble)
-importFrom(tidyselect,all_of)
-importFrom(tidyselect,any_of)
-importFrom(tidyselect,contains)
-importFrom(tidyselect,ends_with)
-importFrom(tidyselect,everything)
-importFrom(tidyselect,last_col)
-importFrom(tidyselect,matches)
-importFrom(tidyselect,num_range)
-importFrom(tidyselect,one_of)
-importFrom(tidyselect,starts_with)
-importFrom(utils,download.file)
-importFrom(utils,globalVariables)
-importFrom(utils,head)
-importFrom(vctrs,vec_c)
-importFrom(vctrs,vec_rbind)
-importFrom(withr,local_dir)
-importFrom(withr,local_envvar)
-importFrom(withr,local_options)
-importFrom(withr,with_options)
+importFrom(tidyselect,
+  all_of,
+  any_of,
+  contains,
+  ends_with,
+  everything,
+  last_col,
+  matches,
+  num_range,
+  one_of,
+  starts_with
+)
+importFrom(utils,
+  download.file,
+  globalVariables,
+  head
+)
+importFrom(vctrs,
+  vec_c,
+  vec_rbind
+)
+importFrom(withr,
+  local_dir,
+  local_envvar,
+  local_options,
+  with_options
+)

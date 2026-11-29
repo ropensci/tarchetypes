@@ -1,6 +1,6 @@
 # tarchetypes development version
 
-
+* Improve static code analysis of `tar_load()` and `tar_read()` in literate programming reports ([#1605](https://github.com/ropensci/targets/issues/1605#issuecomment-7025558594), @rmflight). Trailing commas like `tar_load(c(data,))` no longer error, and literal character strings inside `all_of()` and `any_of()` are now detected as dependencies. Other `tidyselect` selectors like `starts_with()` still warn because they cannot be resolved in advance. The new "Literate programming dependencies" help section of `tar_render()`, `tar_quarto()`, and friends documents the supported forms.
 
 # tarchetypes 0.14.2
 

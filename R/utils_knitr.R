@@ -112,9 +112,13 @@ walk_target_name <- function(expr, counter) {
   if (!length(expr)) {
     return()
   } else if (is.name(expr)) {
-    counter_set_names(counter, as.character(expr))
+    # Skip the empty symbol from trailing commas like tar_load(c(x,)).
+    name <- as.character(expr)
+    if (nzchar(name)) {
+      counter_set_names(counter, name)
+    }
   } else if (is.character(expr)) {
-    counter_set_names(counter, expr)
+    counter_set_names(counter, expr[nzchar(expr)])
   } else if (is.pairlist(expr) || is.recursive(expr) || is.call(expr)) {
     walk_tidyselect(expr, counter)
   }
@@ -123,13 +127,21 @@ walk_target_name <- function(expr, counter) {
 walk_tidyselect <- function(expr, counter) {
   if (is.call(expr)) {
     name <- targets::tar_deparse_safe(expr[[1]], backtick = FALSE)
+    if (name %in% tidyselect_names_literal()) {
+      lapply(expr[-1], walk_tidyselect_literal, counter = counter, name = name)
+      return()
+    }
     if (name %in% tidyselect_names()) {
       targets::tar_warn_validate(
         "found ",
         name,
         "() from tidyselect in a call to tar_load() or ",
-        "tar_read() in a knitr / R Markdown code chunk. These dependencies ",
-        "cannot be detected statically, so they will be ignored."
+        "tar_read() in a knitr / R Markdown code chunk. ",
+        "Selectors like this one cannot be resolved in advance because ",
+        "dependencies are detected by static code analysis before the ",
+        "pipeline runs, so they will be ignored. To declare dependencies, ",
+        "use symbols, character strings, or all_of() / any_of() ",
+        "with literal character strings."
       )
       return()
     }
@@ -138,19 +150,55 @@ walk_tidyselect <- function(expr, counter) {
   lapply(expr, walk_target_name, counter = counter)
 }
 
+walk_tidyselect_literal <- function(expr, counter, name) {
+  if (is.name(expr) && !nzchar(as.character(expr))) {
+    return()
+  } else if (is.character(expr)) {
+    counter_set_names(counter, expr[nzchar(expr)])
+  } else if (
+    is.call(expr) &&
+      targets::tar_deparse_safe(expr[[1]], backtick = FALSE) %in%
+        paste0(c("", "base::"), "c")
+  ) {
+    lapply(expr[-1], walk_tidyselect_literal, counter = counter, name = name)
+  } else {
+    targets::tar_warn_validate(
+      "found a non-literal argument to ",
+      name,
+      "() in a call to tar_load() or tar_read() in a knitr / R Markdown ",
+      "code chunk. Static code analysis can only detect dependencies ",
+      "from literal character strings inside ",
+      name,
+      "(), so this argument will be ignored."
+    )
+  }
+  invisible()
+}
+
 tidyselect_names <- function() {
-  tidyselect <- c(
-    "all_of",
-    "any_of",
-    "contains",
-    "ends_with",
-    "everything",
-    "last_col",
-    "matches",
-    "num_range",
-    "one_of",
-    "starts_with"
+  tidyselect_prefix(
+    c(
+      "all_of",
+      "any_of",
+      "contains",
+      "ends_with",
+      "everything",
+      "last_col",
+      "matches",
+      "num_range",
+      "one_of",
+      "starts_with"
+    )
   )
-  out <- c(tidyselect, paste0("tidyselect::", tidyselect))
-  c(out, paste0("tidyselect:::", tidyselect))
+}
+
+tidyselect_names_literal <- function() {
+  tidyselect_prefix(c("all_of", "any_of"))
+}
+
+tidyselect_prefix <- function(names) {
+  paste0(
+    rep(c("", "tidyselect::", "tidyselect:::"), each = length(names)),
+    names
+  )
 }

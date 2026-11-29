@@ -66,7 +66,7 @@ tar_sub(tar_render(name, file), values = values)
 tar_sub_raw(quote(tar_render(name, file)), values = values)
 }
 \seealso{
-Other Metaprogramming utilities: 
-\code{\link{tar_eval}()}
+Other Metaprogramming utilities:
+\code{\link[=tar_eval]{tar_eval()}}
 }
 \concept{Metaprogramming utilities}

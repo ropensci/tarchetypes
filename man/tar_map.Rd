@@ -103,7 +103,7 @@ targets::tar_manifest()
 }
 }
 \seealso{
-Other static branching: 
-\code{\link{tar_combine}()}
+Other static branching:
+\code{\link[=tar_combine]{tar_combine()}}
 }
 \concept{static branching}

@@ -99,9 +99,9 @@ targets::tar_make()
 }
 }
 \seealso{
-Other cues: 
-\code{\link{tar_age}()},
-\code{\link{tar_cue_age}()},
-\code{\link{tar_cue_force}()}
+Other cues:
+\code{\link[=tar_age]{tar_age()}},
+\code{\link[=tar_cue_age]{tar_cue_age()}},
+\code{\link[=tar_cue_force]{tar_cue_force()}}
 }
 \concept{cues}

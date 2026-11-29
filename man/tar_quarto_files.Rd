@@ -59,8 +59,8 @@ writeLines(lines, path)
 # tar_quarto_files(path)
 }
 \seealso{
-Other Literate programming utilities: 
-\code{\link{tar_knitr_deps}()},
-\code{\link{tar_knitr_deps_expr}()}
+Other Literate programming utilities:
+\code{\link[=tar_knitr_deps]{tar_knitr_deps()}},
+\code{\link[=tar_knitr_deps_expr]{tar_knitr_deps_expr()}}
 }
 \concept{Literate programming utilities}

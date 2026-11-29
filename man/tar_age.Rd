@@ -303,9 +303,9 @@ targets::tar_make()
 }
 }
 \seealso{
-Other cues: 
-\code{\link{tar_cue_age}()},
-\code{\link{tar_cue_force}()},
-\code{\link{tar_cue_skip}()}
+Other cues:
+\code{\link[=tar_cue_age]{tar_cue_age()}},
+\code{\link[=tar_cue_force]{tar_cue_force()}},
+\code{\link[=tar_cue_skip]{tar_cue_skip()}}
 }
 \concept{cues}

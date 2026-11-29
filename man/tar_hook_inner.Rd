@@ -149,8 +149,8 @@ targets::tar_script({
 }
 }
 \seealso{
-Other hooks: 
-\code{\link{tar_hook_before}()},
-\code{\link{tar_hook_outer}()}
+Other hooks:
+\code{\link[=tar_hook_before]{tar_hook_before()}},
+\code{\link[=tar_hook_outer]{tar_hook_outer()}}
 }
 \concept{hooks}

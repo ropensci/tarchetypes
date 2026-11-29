@@ -301,9 +301,9 @@ targets::tar_read(group, branches = 2)
 }
 }
 \seealso{
-Other Grouped data frame targets: 
-\code{\link{tar_group_by}()},
-\code{\link{tar_group_select}()},
-\code{\link{tar_group_size}()}
+Other Grouped data frame targets:
+\code{\link[=tar_group_by]{tar_group_by()}},
+\code{\link[=tar_group_select]{tar_group_select()}},
+\code{\link[=tar_group_size]{tar_group_size()}}
 }
 \concept{Grouped data frame targets}

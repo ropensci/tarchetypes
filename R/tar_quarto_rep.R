@@ -27,6 +27,8 @@
 #'     1. Finds all the `tar_load()`/`tar_read()` dependencies in the report
 #'       and inserts them into the target's command.
 #'       This enforces the proper dependency relationships.
+#'       (See the "Literate programming dependencies" section
+#'       for the forms of target names that can be detected.)
 #'       (Do not use `tar_load_raw()` or `tar_read_raw()` for this.)
 #'     2. Sets `format = "file"` (see `tar_target()`) so `targets`
 #'       watches the files at the returned paths and reruns the report
@@ -45,6 +47,7 @@
 #'   See the "Target definition objects" section for background.
 #' @inheritSection tar_map Target definition objects
 #' @inheritSection tar_rep Replicate-specific seeds
+#' @inheritSection tar_render Literate programming dependencies
 #' @inheritSection tar_render Literate programming limitations
 #' @inheritSection tar_quarto Quarto troubleshooting
 #' @inheritParams tar_quarto
